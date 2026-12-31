@@ -43,25 +43,25 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "Ediloaz Toolkit",
-  shortName: "Toolkit",
-  slug: "ediloaz-toolkit-template",
+  name: "El dólar escondido",
+  shortName: "El dólar escondido",
+  slug: "dolar-escondido-cr",
   description:
-    "Plantilla para crear herramientas web rápidas, accesibles y fáciles de mantener.",
-  url: "https://ediloaz-toolkit-template.vercel.app",
+    "Descubrí el tipo de cambio que te aplica un comercio y compará cuánto pagarías en cada moneda.",
+  url: "https://cambio.ediloaz.com",
   locale: "es-CR",
   country: "CR",
   author: { name: "Edisson López", url: "https://ediloaz.com" },
-  repositoryUrl: "https://github.com/ediloaz/ediloaz-toolkit-template",
+  repositoryUrl: "https://github.com/ediloaz/dolar-escondido-cr",
   seo: {
-    title: "Ediloaz Toolkit Template: base para herramientas web",
+    title: "¿Pagar en dólares o colones en Costa Rica? | El dólar escondido",
     description:
-      "Plantilla de Next.js para crear herramientas web rápidas, accesibles y con buen SEO, lista para personalizar.",
+      "Descubrí a cuánto te toma el dólar un comercio en Costa Rica y si te conviene pagar en dólares o colones, con el tipo de cambio de Hacienda.",
     indexing: false,
   },
   footerLinks: [{ label: "Más herramientas", href: "https://ediloaz.com" }],
   features: { themeToggle: true, share: true },
-  theme: { primaryColor: "#0f766e" },
+  theme: { primaryColor: "#006b54" },
 };
 
 /** Host of the production URL, e.g. `tool.example.com`. */
