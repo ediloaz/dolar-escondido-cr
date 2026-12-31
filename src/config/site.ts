@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
     title: "¿Pagar en dólares o colones en Costa Rica? | El dólar escondido",
     description:
       "Descubrí a cuánto te toma el dólar un comercio en Costa Rica y si te conviene pagar en dólares o colones, con el tipo de cambio de Hacienda.",
-    indexing: false,
+    indexing: true,
   },
   footerLinks: [{ label: "Más herramientas", href: "https://ediloaz.com" }],
   features: { themeToggle: true, share: true },

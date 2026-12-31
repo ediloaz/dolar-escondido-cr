@@ -92,6 +92,15 @@ function createProject({ repository = true } = {}) {
       "--primary: #0f766e;",
     ),
   );
+  // The published site turns indexing on; the template it was made from ships with it off.
+  const site = join(dir, "src/config/site.ts");
+  writeFileSync(
+    site,
+    readFileSync(site, "utf8").replace(
+      /\bindexing:\s*true\b/,
+      "indexing: false",
+    ),
+  );
   if (repository) {
     git(dir, "init", "--quiet");
     git(dir, "add", "--all");
