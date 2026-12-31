@@ -202,7 +202,7 @@ export function Receipt({
 
         <p className="text-ink-muted">
           <span className="block text-sm font-medium">El comercio usa</span>
-          <span className="my-2 block text-6xl leading-none sm:text-7xl">
+          <span className="mb-1 block text-6xl leading-[0.9] sm:text-7xl">
             <Figure hundredths={impliedRate} />
           </span>
           <span className="block text-sm font-medium">por dólar</span>
