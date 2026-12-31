@@ -14,7 +14,7 @@ src/config/site.ts       Identity of the site: the single source of truth
 src/components/ui/       Design-system primitives (Button, Input, Card, Accordion…)
 src/components/layout/   Header, footer, skip link and ToolLayout
 src/components/shared/   Cross-cutting pieces: theme, JSON-LD, breadcrumbs, FAQ, copy and share
-src/components/demo/     The removable demo
+src/components/exchange/ The tool: calculator, receipt, share message and page copy
 src/domain/              Pure logic of the tool, with its tests
 src/lib/                 Framework-free utilities (format, clipboard, share, url-params, storage)
 src/seo/                 Indexing switch, metadata and JSON-LD builders, route registry, social image
@@ -54,9 +54,26 @@ scripts/                 init:tool, its pure transformations and the README temp
 3. Keep the interactive part as small as possible: one Client Component that owns the state, rendered by a Server
    Component page that passes static copy as props.
 4. Shareable state goes in the URL with `enumParam` / `numberParam`, `parseParams` and `serializeParams` from
-   `@/lib/url-params`; the demo shows how to read it without `Suspense` and write it with `history.replaceState`.
+   `@/lib/url-params`; `src/components/exchange/` shows how to read the fragment of a shared link without `Suspense`.
 5. Export `metadata` with `buildMetadata`, add `WebApplication` JSON-LD with `webApplicationNode` and register the route.
 6. Add a component test for the main flow and run `pnpm test:coverage`: CI fails below the thresholds.
+
+## Decisions of this tool
+
+- **Exact money.** `src/domain/exchange.ts` keeps prices in cents and rates in ten-thousandths as `bigint`, rounds the
+  dollar cost to the céntimo before comparing, and hands integers to the UI. No float ever reaches a total.
+- **Ambiguous input is refused, not guessed.** `48.000` could be 48 or 48 000, so a price with three digits after one
+  separator, or with two separators, is an error that asks for the number without thousands separators.
+- **Receipt formatting.** `src/lib/money.ts` writes `₡48.000` / `₡451,37` (dot thousands, comma decimals), as prices
+  are written locally; `Intl` for `es-CR` groups with spaces.
+- **Hacienda from the browser.** The API answers with `Access-Control-Allow-Origin: *`, so the site stays fully static:
+  no Route Handler. `src/lib/hacienda.ts` requests the fixed URL without cookies, with an 8 s timeout, keeps the body in
+  `localStorage` for 30 min, falls back to a cached rate up to 3 days old (flagged as stale) and shares one in-flight
+  request per page. It never fetches while a shared link supplies the rate.
+- **Rate priority.** The person's own rate, then the rate of a shared link ("Referencia compartida"), then Hacienda's
+  sell rate. The API response only fills the reference slot, so it can never overwrite a typed rate.
+- **Shared links** carry `#usd=…&crc=…&tc=…`. The fragment never reaches a server; both prices must validate or the
+  link is ignored, and an invalid rate is dropped.
 
 ## Rules
 

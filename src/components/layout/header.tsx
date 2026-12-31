@@ -3,7 +3,7 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 
-const monogram = [...siteConfig.shortName][0]?.toUpperCase();
+const monogram = "$";
 
 /** Brand on the left, theme choice on the right. */
 export function Header() {

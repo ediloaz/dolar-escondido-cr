@@ -6,7 +6,7 @@ import { brandPalette } from "./brand-colors";
 // Images are rendered at build time by `next/og`, which reads neither WOFF2 nor variable fonts: these are static WOFF
 // instances of the faces in `src/app/fonts.ts` (same folder and licenses). Swap them too when you change the fonts.
 const FONT_DIR = join(process.cwd(), "src", "styles", "fonts");
-const HEADING_FONT_FILE = "bricolage-grotesque-latin-700-normal.woff";
+const HEADING_FONT_FILE = "fraunces-latin-600-normal.woff";
 const TEXT_FONT_FILE = "figtree-latin-400-normal.woff";
 
 const HEADING = "Heading";
@@ -14,8 +14,12 @@ const TEXT = "Text";
 
 const palette = brandPalette(siteConfig.theme.primaryColor);
 
-/** First letter of the short name, as in the header. */
-export const monogram = [...siteConfig.shortName][0]?.toUpperCase() ?? "";
+/** The headline of the social card. */
+const SOCIAL_HEADLINE =
+  "¿Pagar en dólares o colones? Descubrí a cuánto te toman el dólar.";
+
+/** The mark of the brand, as in the header. */
+export const monogram = "$";
 
 /** The faces the images use, read from disk once per image. */
 export async function imageFonts() {
@@ -106,12 +110,12 @@ export function SocialCard() {
           maxWidth: 1000,
           fontFamily: HEADING,
           fontWeight: 700,
-          fontSize: headlineSize(siteConfig.description),
+          fontSize: headlineSize(SOCIAL_HEADLINE),
           lineHeight: 1.1,
           letterSpacing: -1,
         }}
       >
-        {siteConfig.description}
+        {SOCIAL_HEADLINE}
       </div>
       <div
         style={{

@@ -13,6 +13,8 @@ export interface ToolLayoutProps {
   /** Shown beside the tool on wide screens and under it on phones. */
   results?: ReactNode;
   resultsTitle?: ReactNode;
+  /** Replaces the tinted panel around the results, e.g. when they bring their own surface. */
+  resultsClassName?: string;
   /** Explanatory copy with its own `<h2>`s; plain HTML gets the reading styles. */
   info?: ReactNode;
   /** Usually an `Accordion`. */
@@ -34,6 +36,7 @@ export function ToolLayout({
   tool,
   results,
   resultsTitle = "Resultado",
+  resultsClassName = "rounded-xl bg-sunken p-5 sm:p-7",
   info,
   faq,
   faqTitle = "Preguntas frecuentes",
@@ -57,7 +60,7 @@ export function ToolLayout({
         {results !== undefined ? (
           <Section
             title={resultsTitle}
-            className="min-w-0 rounded-xl bg-sunken p-5 sm:p-7"
+            className={cx("min-w-0", resultsClassName)}
           >
             {results}
           </Section>

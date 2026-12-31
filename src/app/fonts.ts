@@ -15,8 +15,8 @@ export const textFont = localFont({
 
 /** Headings and large figures. Not preloaded: only the text face competes for the first bytes. */
 export const headingFont = localFont({
-  src: "../styles/fonts/bricolage-grotesque-latin-wght-normal.woff2",
-  weight: "200 800",
+  src: "../styles/fonts/fraunces-latin-wght-normal.woff2",
+  weight: "100 900",
   style: "normal",
   display: "swap",
   preload: false,

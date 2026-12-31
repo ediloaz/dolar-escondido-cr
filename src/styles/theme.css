@@ -73,17 +73,18 @@
   --color-focus: var(--primary-ink);
 
   /* Surfaces and lines, tinted with a hint of the brand. */
+  /* Warm ivory paper in light, deep evergreen in dark. */
   --color-canvas: light-dark(
-    color-mix(in oklab, var(--primary) 3%, #fafaf9),
-    color-mix(in oklab, var(--primary) 5%, #0d1110)
+    color-mix(in oklab, var(--primary) 2%, #f8f4ea),
+    color-mix(in oklab, var(--primary) 10%, #0a0f0d)
   );
   --color-surface: light-dark(
-    #ffffff,
-    color-mix(in oklab, var(--primary) 5%, #161b1a)
+    #fffdf8,
+    color-mix(in oklab, var(--primary) 9%, #141a18)
   );
   --color-sunken: light-dark(
-    color-mix(in oklab, var(--primary) 6%, #f1f3f2),
-    color-mix(in oklab, var(--primary) 7%, #121716)
+    color-mix(in oklab, var(--primary) 4%, #f1ebdd),
+    color-mix(in oklab, var(--primary) 12%, #0f1513)
   );
   --color-primary-soft: light-dark(
     color-mix(in oklab, var(--primary) 14%, #ffffff),
@@ -109,6 +110,11 @@
     color-mix(in oklab, var(--primary) 8%, #525957),
     color-mix(in oklab, var(--primary) 6%, #a5aeac)
   );
+
+  /* Amber accent: the hidden markup of the exchange rate. `accent` fills, `accent-ink` text, `accent-soft` tints. */
+  --color-accent: light-dark(#e3a21a, #f0b43c);
+  --color-accent-ink: light-dark(#8a4b00, #f6c868);
+  --color-accent-soft: light-dark(#fbefd2, #2c2210);
 
   /* Feedback: `*-ink` for text and icons, `*-soft` for the background behind them. Informative notes use the brand. */
   --color-success-ink: light-dark(#17693a, #7fd6a2);

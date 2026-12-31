@@ -1,11 +1,13 @@
 import {
-  PERCENTAGE_FAQS,
-  PERCENTAGE_PAGE,
-  PercentageInfo,
-} from "@/components/demo/demo-content";
-import { PercentageCalculator } from "@/components/demo/percentage-calculator";
+  EXCHANGE_FAQS,
+  EXCHANGE_PAGE,
+  ExchangeInfo,
+  RELATED_TOOLS,
+} from "@/components/exchange/content";
+import { ExchangeCalculator } from "@/components/exchange/exchange-calculator";
 import { FaqList } from "@/components/shared/faq-list";
 import { JsonLd } from "@/components/shared/json-ld";
+import { RelatedLinks } from "@/components/shared/related-links";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/seo/metadata";
 import { webApplicationNode, websiteNode } from "@/seo/structured-data";
@@ -19,17 +21,20 @@ export const metadata = buildMetadata({
 export default function Home() {
   return (
     <>
-      <PercentageCalculator
-        info={<PercentageInfo />}
-        faq={<FaqList faqs={PERCENTAGE_FAQS} />}
+      <ExchangeCalculator
+        info={<ExchangeInfo />}
+        faq={<FaqList faqs={EXCHANGE_FAQS} />}
+        related={<RelatedLinks links={RELATED_TOOLS} />}
       />
       <JsonLd
         nodes={[
           websiteNode(),
           webApplicationNode({
             path: "/",
-            name: PERCENTAGE_PAGE.title,
-            description: PERCENTAGE_PAGE.description,
+            name: siteConfig.name,
+            description: EXCHANGE_PAGE.description,
+            category: "FinanceApplication",
+            priceCurrency: "CRC",
           }),
         ]}
       />
